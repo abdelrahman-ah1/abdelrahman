@@ -18,7 +18,8 @@
         p { margin: 4px 0; }
         .subtitle { color: #2563eb; font-weight: 700; font-size: 1.1rem; }
         .contact, .skills { color: #475569; font-size: .9rem; }
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .date { color: #475569; font-size: .9rem; font-weight: 400; white-space: nowrap; }
         ul { margin: 6px 0 0; padding-left: 20px; }
         a { color: inherit; }
         @media print { body { padding: 0; } a { text-decoration: none; } }
@@ -27,43 +28,64 @@
 <body>
     <header>
         <h1>Abdelrahman Ahmed Abdelazeez</h1>
-        <p class="subtitle">Software Engineer specializing in C++ algorithms &amp; full-stack systems</p>
-        <p class="contact">Giza, Egypt · <a href="mailto:abdelrahmanah06@gmail.com">abdelrahmanah06@gmail.com</a> · +20 11 4444 9596</p>
-        <p class="contact"><a href="https://www.linkedin.com/in/abdelrahman-a-azeez">linkedin.com/in/abdelrahman-a-azeez</a> · <a href="https://github.com/abdelrahman-ah1">github.com/abdelrahman-ah1</a></p>
+        <p class="contact">Giza, Egypt · +20 11 4444 9596 · <a href="mailto:abdelrahmanah06@gmail.com">abdelrahmanah06@gmail.com</a></p>
+        <p class="contact"><a href="https://www.linkedin.com/in/abdelrahman-a-azeez">linkedin.com/in/abdelrahman-a-azeez</a> · <a href="https://github.com/abdelrahman-ah1">github.com/abdelrahman-ah1</a> · <a href="https://abdelrahman1.me/">abdelrahman1.me</a></p>
     </header>
 
-    <h2>Profile</h2>
-    <p>Computer Science undergraduate at MSA University building reliable web platforms, performance-focused C++ tools, and embedded systems. Available immediately for internships and junior software engineering roles.</p>
+    <h2>Summary</h2>
+    <p>Third-year Computer Science student (MSA University, expected 2028) who has designed, documented and built web systems for a real client, a medical-equipment maintenance company in Giza. Builds full-stack applications in PHP/MySQL and the MERN stack, backed by strong algorithms skills: Codeforces Specialist (max 1458) and Vice President of a 280+ member competitive programming club.</p>
 
-    <h2>Selected projects</h2>
-    <h3>Zahra Medical Platform</h3>
-    <p>Delivered a PHP/MySQL clinic service-booking platform and formal SRS covering 65 functional requirements, 7 user roles, RBAC, and SLA workflows.</p>
-    <h3>Huffman Compression Tool</h3>
-    <p>Built a lossless C++ compressor with O(N) preprocessing for .bmp files, bitstream packing, and memory-safe tree operations.</p>
-    <h3>Rail Fence Cipher Tool</h3>
-    <p>Implemented O(N)-time transposition encryption and decryption with O(1) auxiliary space using direct index formulas.</p>
-    <h3>Smart Home Irrigation System</h3>
-    <p>Designed an Arduino Uno system with soil-moisture triggers and automated watering logic; awarded 1st place at the MSA University Deep Minds Competition.</p>
+    <h2>Education</h2>
+    <h3 class="row"><span>BSc, Computer Science, MSA University</span><span class="date">Sep 2024 – Jun 2028</span></h3>
+    <p class="skills"><strong>Coursework:</strong> Data Structures, Analysis and Design of Algorithms, Databases, Operating Systems, Computer Networks, Artificial Intelligence, OOP, Web Programming, Operations Research, Discrete Mathematics</p>
+    <p class="skills"><strong>University of Greenwich Summer Abroad (Aug 2026):</strong> 7-day program in IoT microcontrollers, Proteus, Linux, networking, cybersecurity basics, time-series ML and Digital Twin.</p>
 
-    <div class="grid">
-        <section>
-            <h2>Technical skills</h2>
-            <p class="skills"><strong>Languages:</strong> C++, C, C#, JavaScript, PHP, Python, SQL, Bash</p>
-            <p class="skills"><strong>Tools:</strong> MySQL, Git, GitHub, Linux, Proteus, jQuery</p>
-            <p class="skills"><strong>Core:</strong> Algorithms, data structures, OOP, SRS, RBAC, unit testing, responsive design</p>
-        </section>
-        <section>
-            <h2>Education</h2>
-            <h3>B.Sc. Computer Science</h3>
-            <p>MSA University · 2024–Expected June 2028</p>
-            <p class="skills">Focus: algorithm design, systems software, web architectures, and competitive programming.</p>
-        </section>
-    </div>
+    <h2>Skills</h2>
+    <p class="skills"><strong>Languages:</strong> C++, C, C#, JavaScript, PHP, Python, SQL, HTML/CSS</p>
+    <p class="skills"><strong>Frameworks and databases:</strong> React, Node.js, jQuery, MySQL, MongoDB</p>
+    <p class="skills"><strong>Tools:</strong> Git/GitHub, Linux/Bash, Postman, Proteus</p>
+    <p class="skills"><strong>Data and embedded:</strong> pandas, NumPy, scikit-learn, Arduino, ESP8266</p>
+    <p class="skills"><strong>Spoken languages:</strong> Arabic (Native), English (Proficient)</p>
 
-    <h2>Experience &amp; training</h2>
-    <h3>Freelance Web Developer &amp; Software Engineer · Zahra Medical</h3>
-    <p>Sep 2025 – Apr 2026 · Giza, Egypt</p>
-    <h3>Multidisciplinary Engineering &amp; Data Science Programme · University of Greenwich / MSA University</h3>
-    <p>Aug 2026 · Computer engineering, cybersecurity, data science, machine learning, Proteus, and IoT.</p>
+    <h2>Experience</h2>
+    <h3 class="row"><span>Freelance Full-Stack Developer, Zahra Medical, Giza</span><span class="date">Sep 2025 – Apr 2026</span></h3>
+    <ul>
+        <li>Built the front and back end of the company's public website, now its primary online presence (HTML, CSS, JavaScript, PHP, jQuery).</li>
+        <li>Built a PHP equipment booking system with JavaScript validation so the team can schedule equipment maintenance in real time.</li>
+        <li>Wrote a formal SRS for a PHP/MySQL service platform: 65 functional requirements, role-based access for 7 user roles, ticket lifecycle, SLA and audit logging.</li>
+        <li>Delivered the platform as a responsive multi-page product with a locally run PHP/MySQL back end: maintenance booking, quote requests, spare-parts inventory, SLA proposal contact and an interactive downtime-cost calculator. Front-end demo: <a href="https://abdelrahman-ah1.github.io/ZahraMedical/">abdelrahman-ah1.github.io/ZahraMedical</a></li>
+    </ul>
+
+    <h2>Leadership</h2>
+    <h3 class="row"><span>Vice President, MSA Competitive Programming Club (MSA CPC)</span><span class="date">Sep 2026 – Present</span></h3>
+    <ul>
+        <li>Lead a club of 280+ students and 18 staff, organizing sessions and events.</li>
+        <li>Teach twice-weekly algorithm and data-structure workshops, averaging 78% attendance.</li>
+    </ul>
+
+    <h2>Projects</h2>
+    <h3 class="row"><span>Dinylo POS + Kitchen Display System · React, Node.js, MongoDB, WebSockets · <a href="https://github.com/abdelrahman-ah1/Dinylo_cashier">GitHub</a> · <a href="https://abdelrahman-ah1.github.io/Dinylo_cashier/">Live demo</a></span><span class="date">Sep 2026</span></h3>
+    <ul>
+        <li>Built a full-stack restaurant POS and kitchen system from a formal SRS: multi-tenant data model, table management, order lifecycle (placed, in prep, ready, served) and QR self-ordering for dine-in tables.</li>
+        <li>Pushed order updates to the kitchen in under 1 second over a WebSocket hub designed for in-branch LAN deployment, with automatic resync on reconnect and an offline outbox that replays writes after outages.</li>
+        <li>Added ESC/POS receipt and ticket printing over TCP, payment idempotency keys, a role-based audit log, recipe-based stock auto-deduction with low-stock alerts, and an end-of-day reconciliation report.</li>
+    </ul>
+    <h3 class="row"><span>IoT DC Motor Predictive Maintenance · Python, ESP8266 · University of Greenwich (team project)</span><span class="date">Aug 2026</span></h3>
+    <ul>
+        <li>Built the ESP8266 hardware and firmware measuring motor speed, temperature, humidity and vibration, plus the web dashboard for motor control and CSV logging.</li>
+        <li>Labelled vibration as high/low with k-means (k = 2, silhouette ≈ 0.98), then trained a k-NN classifier using 5-fold cross-validation.</li>
+    </ul>
+    <h3 class="row"><span>Huffman Compression Tool · C++ · <a href="https://github.com/abdelrahman-ah1/Huffman-Algorithm">GitHub</a></span><span class="date">Jan 2026</span></h3>
+    <ul>
+        <li>Built a lossless .bmp compressor and cut frequency-analysis preprocessing from O(N²) to O(N).</li>
+        <li>Packed variable-length bitstreams into bytes with bit-perfect round trips; fixed memory leaks in tree cleanup.</li>
+    </ul>
+
+    <h2>Achievements</h2>
+    <h3 class="row"><span>Codeforces Specialist (max rating 1458) · handle Abdelrahmann1</span><span class="date">2026</span></h3>
+    <h3 class="row"><span>1st Place, MSA Deep Minds Competition (first-year category)</span><span class="date">Jan 2025</span></h3>
+    <ul>
+        <li>Built an automated smart-home irrigation system on Arduino Uno.</li>
+    </ul>
 </body>
 </html>
