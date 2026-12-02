@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<!-- Generated from /dinylo.html by .github/scripts/build-ar.js. Edit the English page and its Arabic dictionary, then run the script. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="docTitle">دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد</title>
+<meta name="description" content="دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.">
+<link rel="canonical" href="https://abdelrahman1.me/ar/dinylo.html">
+<link rel="alternate" hreflang="en" href="https://abdelrahman1.me/dinylo.html">
+<link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/dinylo.html">
+<link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/dinylo.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Abdelrahman Ahmed Abdelazeez">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Abdelrahman Ahmed Abdelazeez">
+<meta property="og:url" content="https://abdelrahman1.me/ar/dinylo.html">
+<meta property="og:title" content="دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد">
+<meta property="og:description" content="دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.">
+<meta property="og:image" content="https://abdelrahman1.me/assets/og-dinylo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="لوحة نقاط البيع في دينيلو">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد">
+<meta name="twitter:description" content="دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.">
+<meta name="twitter:image" content="https://abdelrahman1.me/assets/og-dinylo.jpg">
+<meta name="twitter:image:alt" content="لوحة نقاط البيع في دينيلو">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"دينيلو: نظام نقاط البيع وشاشة المطبخ","description":"دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.","url":"https://abdelrahman1.me/ar/dinylo.html","mainEntityOfPage":"https://abdelrahman1.me/ar/dinylo.html","inLanguage":"ar","author":{"@id":"https://abdelrahman1.me/#person"},"image":"https://abdelrahman1.me/assets/og-dinylo.jpg"}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>!function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var a=document.querySelector('link[rel="alternate"][hreflang="ar"]');if(a&&d.lang==="en"&&localStorage.getItem("language")==="ar")location.replace(new URL(a.href).pathname+location.hash)}catch(e){}}(document.documentElement)</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skipMain">تخطَّ إلى المحتوى</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdelrahman Ahmed</a>
+    <nav aria-label="Project">
+      <a href="index.html#work" data-i18n="navWork">أهم الشغل</a>
+      <a href="https://abdelrahman-ah1.github.io/Dinylo_cashier/" data-i18n="liveDemo">العرض المباشر</a>
+      <a href="https://github.com/abdelrahman-ah1/Dinylo_cashier" data-i18n="source">الكود</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="theme" type="button">Theme</button>
+      <button class="chip" id="language" type="button" lang="en" aria-label="Read this page in English">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="cs">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">دراسة حالة لمشروع · شغل فردي · سبتمبر ٢٠٢٦</p>
+    <h1 data-i18n="title">دينيلو: نظام نقاط البيع وشاشة المطبخ</h1>
+    <p class="lead" data-i18n="lead">نظام لإدارة المطاعم معمول حول اللحظة اللي الطلب فيها يخرج من الترابيزة ويوصل للمطبخ. المشروع بيحوّل مواصفات واضحة لنظام POS سريع، وشاشة مطبخ، وطلب ذاتي بالـ QR، وتتبع موثوق للمخزون.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://abdelrahman-ah1.github.io/Dinylo_cashier/" data-i18n="liveDemo">العرض المباشر</a>
+      <a class="btn" href="https://github.com/abdelrahman-ah1/Dinylo_cashier" data-i18n="source">الكود</a>
+      <a class="btn" href="../Abdelrahman_CV.pdf" download data-i18n="download">نزّل السيرة الذاتية</a>
+      <a class="btn" href="mailto:abdelrahmanah06@gmail.com" data-i18n="email">راسلني</a>
+    </div>
+    <figure class="hero-shot">
+      <img src="../assets/dinylo-pos.webp" width="1917" height="871" fetchpriority="high" alt="نظرة عامة على المخزون ونقطة البيع في دينيلو" data-i18n-attr="alt:heroAlt">
+    </figure>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="galleryTitle">شاشات المنتج</h2>
+      <p class="intro" data-i18n="galleryIntro">النظام بيربط الصالة والمطبخ والتقارير والإدارة السحابية وسجل المراجعة في واجهة تشغيل واحدة.</p>
+      <div class="gallery">
+        <figure><img src="../assets/dinylo-kds.webp" width="1917" height="867" loading="lazy" decoding="async" alt="شاشة نظام عرض المطبخ في دينيلو" data-i18n-attr="alt:altKds"><figcaption data-i18n="galleryKds">نظام عرض المطبخ</figcaption></figure>
+        <figure><img src="../assets/dinylo-pos-orders.webp" width="1917" height="872" loading="lazy" decoding="async" alt="شاشة إدارة طلبات المطعم في دينيلو" data-i18n-attr="alt:altOrders"><figcaption data-i18n="galleryOrders">إدارة الطلبات وحركة الطاولات</figcaption></figure>
+        <figure><img src="../assets/dinylo-eod.webp" width="1917" height="876" loading="lazy" decoding="async" alt="شاشة تقرير نهاية اليوم في دينيلو" data-i18n-attr="alt:altEod"><figcaption data-i18n="galleryEod">تقارير نهاية اليوم</figcaption></figure>
+        <figure><img src="../assets/dinylo-cloud-hub.webp" width="1917" height="866" loading="lazy" decoding="async" alt="شاشة مركز الإدارة السحابية في دينيلو" data-i18n-attr="alt:altCloud"><figcaption data-i18n="galleryCloud">مركز الإدارة السحابية</figcaption></figure>
+        <figure><img src="../assets/dinylo-audit-trail.webp" width="1917" height="871" loading="lazy" decoding="async" alt="شاشة سجل المراجعة في دينيلو" data-i18n-attr="alt:altAudit"><figcaption data-i18n="galleryAudit">سجل المراجعة وتاريخ التشغيل</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="overviewTitle">النظام بيعمل إيه</h2>
+      <p class="intro" data-i18n="overviewIntro">دورة التشغيل الأساسية بتخلي الصالة والمطبخ والمخزون متزامنين من غير ما الفريق يستنى تحديث الصفحة.</p>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="card1Title">الطاولات ودورة الطلب</h3><p data-i18n="card1Text">الفريق يقدر يدير الطاولات وينقل الطلب بين حالات: اتسجل، تحت التجهيز، جاهز، واتسلّم. الطلب بالـ QR بيدخل نفس الدورة بدل ما يعمل طابور منفصل.</p></article>
+        <article class="card"><h3 data-i18n="card2Title">تحديثات المطبخ في الوقت الحقيقي</h3><p data-i18n="card2Text">الطلبات بتوصل لشاشة المطبخ في أقل من ثانية عن طريق WebSockets، فالتذكرة الجديدة بتظهر والفريق لسه بيجهز الحالية.</p></article>
+        <article class="card"><h3 data-i18n="card3Title">إعادة المزامنة والصندوق الأوفلاين</h3><p data-i18n="card3Text">إعادة المزامنة التلقائية بترجع الشاشة لحالتها بعد انقطاع الاتصال. والصندوق الأوفلاين بيحفظ العمليات لحد ما السيرفر يرجع متاح.</p></article>
+        <article class="card"><h3 data-i18n="card4Title">الإيصالات والمراجعة والمخزون</h3><p data-i18n="card4Text">النظام بيطبع الإيصالات، وبيسجل سجل مراجعة، وبيخصم المخزون حسب الوصفة عشان الطلب ينعكس على التشغيل والمبيعات.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="archTitle">المعمارية</h2>
+      <p class="intro" data-i18n="archIntro">كل الشاشات بتكلم خدمة Node.js واحدة. الطلبات بتتحرك على شبكة الفرع في أقل من ثانية، والطابعات بتتشغل مباشرة، والعمليات اللي مش قادرة توصل للسحابة بتستنى في صندوق أوفلاين.</p>
+      <figure class="arch">
+        <div class="arch-scroll">
+          <svg class="arch-wide" viewBox="0 0 960 400" role="img" aria-labelledby="arch-t arch-d" direction="ltr">
+            <title id="arch-t" data-i18n="archAlt">معمارية دينيلو</title>
+            <desc id="arch-d" data-i18n="archDesc">أجهزة نقاط البيع، وموبايلات الطلب الذاتي بالـ QR، وشاشة المطبخ، كلها React، بتتصل بخدمة Node.js عن طريق REST وWebSockets على شبكة الفرع. الخدمة بتخزن البيانات في MongoDB، وبتطبع الإيصالات وتذاكر المطبخ على طابعات حرارية بـ ESC/POS على منفذ TCP رقم 9100، وبتبعت التعديلات لمركز الإدارة السحابي عن طريق صندوق صادر بيشتغل أوفلاين ويعيد إرسالها على الإنترنت بعد انقطاع الاتصال.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+            <g class="arch-edge">
+              <path d="M222 75C300 75 300 185 378 185" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M222 195L378 195" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M222 315C300 315 300 205 378 205" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M490 252L490 308" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path class="arch-wan" d="M602 172C670 172 670 75 738 75" marker-end="url(#arrow)"/>
+              <path d="M602 218C670 218 670 315 738 315" marker-end="url(#arrow)"/>
+            </g>
+            <g class="arch-label">
+              <text x="240" y="44">REST + WebSocket</text>
+              <text x="240" y="62">branch LAN · under 1 s</text>
+              <text x="690" y="150">Offline outbox</text>
+              <text x="690" y="168">replays over WAN</text>
+              <text x="690" y="244">ESC/POS</text>
+              <text x="690" y="262">TCP port 9100</text>
+            </g>
+            <g class="arch-node">
+              <rect x="20" y="40" width="200" height="70" rx="12"/><text x="120" y="70" text-anchor="middle" class="t">POS terminals</text><text x="120" y="92" text-anchor="middle" class="s">React</text>
+              <rect x="20" y="160" width="200" height="70" rx="12"/><text x="120" y="190" text-anchor="middle" class="t">QR self-ordering</text><text x="120" y="212" text-anchor="middle" class="s">Guest phones · React</text>
+              <rect x="20" y="280" width="200" height="70" rx="12"/><text x="120" y="310" text-anchor="middle" class="t">Kitchen display</text><text x="120" y="332" text-anchor="middle" class="s">React · audio alert</text>
+              <rect class="core" x="380" y="148" width="220" height="104" rx="14"/><text x="490" y="190" text-anchor="middle" class="t">Node.js service</text><text x="490" y="214" text-anchor="middle" class="s">REST API · WebSocket hub</text>
+              <rect x="400" y="310" width="180" height="60" rx="12"/><text x="490" y="345" text-anchor="middle" class="t">MongoDB</text>
+              <rect x="740" y="40" width="200" height="70" rx="12"/><text x="840" y="70" text-anchor="middle" class="t">Cloud admin hub</text><text x="840" y="92" text-anchor="middle" class="s">Tenants and branches</text>
+              <rect x="740" y="280" width="200" height="70" rx="12"/><text x="840" y="310" text-anchor="middle" class="t">Thermal printers</text><text x="840" y="332" text-anchor="middle" class="s">Receipts · tickets · cash drawer</text>
+            </g>
+          </svg>
+          <svg class="arch-tall" viewBox="0 0 360 480" role="img" aria-labelledby="arch-t2 arch-d" direction="ltr">
+            <title id="arch-t2" data-i18n="archAlt">معمارية دينيلو</title>
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+            <g class="arch-edge">
+              <path d="M60 76L160 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M180 76L180 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M300 76L200 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M120 226L86 288" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M240 226L274 288" marker-end="url(#arrow2)"/>
+              <path class="arch-wan" d="M180 226L180 408" marker-end="url(#arrow2)"/>
+            </g>
+            <g class="arch-label">
+              <text x="180" y="116" text-anchor="middle">REST + WebSocket · LAN · under 1 s</text>
+              <text x="180" y="388" text-anchor="middle">Offline outbox · WAN</text>
+            </g>
+            <g class="arch-node">
+              <rect x="4" y="10" width="112" height="64" rx="10"/><text x="60" y="38" text-anchor="middle" class="t">POS terminals</text><text x="60" y="58" text-anchor="middle" class="s">React</text>
+              <rect x="124" y="10" width="112" height="64" rx="10"/><text x="180" y="38" text-anchor="middle" class="t">QR ordering</text><text x="180" y="58" text-anchor="middle" class="s">Guest phones</text>
+              <rect x="244" y="10" width="112" height="64" rx="10"/><text x="300" y="38" text-anchor="middle" class="t">Kitchen display</text><text x="300" y="58" text-anchor="middle" class="s">Audio alert</text>
+              <rect class="core" x="70" y="150" width="220" height="74" rx="12"/><text x="180" y="182" text-anchor="middle" class="t">Node.js service</text><text x="180" y="204" text-anchor="middle" class="s">REST API · WebSocket hub</text>
+              <rect x="4" y="290" width="160" height="70" rx="10"/><text x="84" y="330" text-anchor="middle" class="t">MongoDB</text>
+              <rect x="196" y="290" width="160" height="70" rx="10"/><text x="276" y="318" text-anchor="middle" class="t">Thermal printers</text><text x="276" y="340" text-anchor="middle" class="s">ESC/POS · TCP 9100</text>
+              <rect x="70" y="410" width="220" height="64" rx="10"/><text x="180" y="437" text-anchor="middle" class="t">Cloud admin hub</text><text x="180" y="458" text-anchor="middle" class="s">Tenants and branches</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption data-i18n="archCaption">الخطوط المتصلة جوه المطعم؛ الخط المتقطع بيعدي على الإنترنت وممكن يتقطع.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="howTitle">اشتغلت إزاي</h2>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="roleTitle">مشروع فردي</h3><p data-i18n="roleText">بنيته لوحدي من الأول للآخر: الـ SRS، وواجهة React، وخدمة Node.js وWebSocket، ونموذج بيانات MongoDB، وجسر طباعة ESC/POS.</p></article>
+        <article class="card"><h3 data-i18n="hardTitle">الجزء الصعب: إني ألاقي الـ bottleneck</h3><p data-i18n="hardText">كتابة الخصائص كانت الجزء السهل. الصعب كان إني ألاقي إيه اللي بطيء أو بايظ وليه. كنت بتعامل مع كل مشكلة بنفس الطريقة: أوصل لمصدرها، أختار خوارزمية مناسبة، وأختبر لحد ما الحل يثبت.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap details">
+      <h2 data-i18n="engineeringTitle">التركيز الهندسي</h2>
+      <div>
+        <ul>
+          <li data-i18n="detail1">المواصفات حدّدت الطاولات وحالات الطلب والطلب الذاتي بالـ QR والإيصالات وسجل المراجعة وسلوك المخزون حسب الوصفة قبل التنفيذ.</li>
+          <li data-i18n="detail2">مسار المطبخ بيستخدم WebSockets لتحديثات أقل من ثانية، مع إعادة مزامنة تلقائية لاسترجاع الحالة الحالية بعد إعادة الاتصال.</li>
+          <li data-i18n="detail3">الصندوق الأوفلاين بيفصل نية المستخدم عن توفر الشبكة، فمشاكل الاتصال المؤقتة ما بتضيعش عملية طلب من غير ما حد يعرف.</li>
+          <li data-i18n="detail4">المشروع بيجمع واجهة React، وطبقة خدمة Node.js، وتخزين MongoDB، وملاحظات التشغيل من شاشة المطبخ.</li>
+        </ul>
+        <div class="stack" aria-label="التقنيات المستخدمة" data-i18n-attr="aria-label:stackLabel">
+          <span>React</span><span>Node.js</span><span>MongoDB</span><span>WebSockets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="srsTitle">نطاق SRS v1.0</h2>
+      <p class="intro" data-i18n="srsIntro">نطاق التنفيذ متقسم لأربع مراحل، من تشغيل المطعم متعدد المستأجرين لحد تكامل الأجهزة وسير عمل المخزون الموثوق.</p>
+      <div class="srs-grid">
+        <article class="card">
+          <h3 data-i18n="phase1Title">المرحلة ١ · نظام POS متعدد المستأجرين وإدارة الطاولات</h3>
+          <ul>
+            <li data-i18n="phase1a">نموذج بيانات متعدد المستأجرين: tenants ← branches ← tables / menu_items / orders / payments.</li>
+            <li data-i18n="phase1b">REST API للقائمة والطاولات والطلبات والعناصر وتقدم الحالة.</li>
+            <li data-i18n="phase1c">متابعة مخطط الطاولات بحالات متاحة ومشغولة ومتسخة.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="phase2Title">المرحلة ٢ · شاشة المطبخ والمزامنة الفورية</h3>
+          <ul>
+            <li data-i18n-html="phase2a">مركز WebSocket محلي بيوصل تحديثات الطلبات في <strong>أقل من ثانية</strong> ومن غير polling على شبكة الفرع.</li>
+            <li data-i18n="phase2b">دورة الطلب: placed → in_prep → ready → served، مع إغلاق تلقائي لما كل العناصر تتقدم.</li>
+            <li data-i18n="phase2c">تنبيه وصول الطلب لشاشة المطبخ (FR-3.6): نغمة وصول مولّدة باستخدام Web Audio API.</li>
+            <li data-i18n="phase2d">تقوية إعادة مزامنة WebSocket (FR-4.3): مطابقة تلقائية للطلبات النشطة بعد إعادة الاتصال.</li>
+            <li data-i18n="phase2e">صندوق العمليات الأوفلاين وطابور الإعادة (FR-4.4): يحفظ الكتابات وقت انقطاع WAN ويزامنها مع السحابة بعد الاتصال.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="phase3Title">المرحلة ٣ · تكامل الأجهزة (FR-5.1–FR-5.5)</h3>
+          <ul>
+            <li data-i18n="phase3a">مولّد ESC/POS وجسر الشبكة على TCP port 9100: ينسّق ويرسل بيانات ESC/POS الخام لطابعات الإيصالات الحرارية.</li>
+            <li data-i18n="phase3b">طباعة تذكرة المطبخ تلقائيًا (FR-5.1): تُرسل فور تسجيل الطلب.</li>
+            <li data-i18n="phase3c">طباعة إيصال الضريبة للعميل (FR-5.2): تُرسل بعد إتمام الدفع مع التفاصيل وضريبة القيمة المضافة.</li>
+            <li data-i18n="phase3d">نبضة فتح درج الكاشير (FR-5.3): الأمر ESC p 0 25 250 تلقائيًا مع الدفع النقدي.</li>
+            <li data-i18n="phase3e">منع تكرار الدفع (NFR-8): idempotency_key ينشئه العميل لمنع الخصم المكرر.</li>
+            <li data-i18n="phase3f">نافذة طابور الأجهزة التفاعلية: معاينة الإيصال الحراري المنسق وتشغيل الفتح أو اختبار الطباعة يدويًا.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="phase4Title">المرحلة ٤ · المخزون والوصفات ونهاية اليوم والإضافات (FR-6.1–FR-6.5)</h3>
+          <ul>
+            <li data-i18n="phase4a">إدارة الوصفات (FR-6.1): ربط عناصر القائمة بكميات المكونات الخام.</li>
+            <li data-i18n="phase4b">خصم المخزون تلقائيًا (FR-6.2): تقليل كميات المكونات تلقائيًا عند تسجيل الطلبات.</li>
+            <li data-i18n="phase4c">تنبيهات انخفاض المخزون (FR-6.3): تحذيرات مرئية وتنبيهات WebSocket عند النزول تحت الحد.</li>
+            <li data-i18n="phase4d">تقرير مطابقة نهاية اليوم (FR-6.4): إجمالي وصافي الإيراد، والضريبة، وتقسيم النقدي مقابل البطاقة، والإلغاءات، والاستهلاك النظري للمكونات.</li>
+            <li data-i18n="phase4e">الطلب الذاتي من الطاولة بالـ QR (FR-6.5): واجهة موبايل للضيف على المسار /order/:branchId/:tableId.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 data-i18n="contactTitle">حابب نتكلم عن المشروع؟</h2>
+      <p class="intro" data-i18n="contactText">أقدر أشرح دورة الطلب، والتعامل مع إعادة الاتصال، أو نموذج المخزون.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:abdelrahmanah06@gmail.com" data-i18n="contactButton">ابدأ محادثة</a>
+        <a class="btn" href="https://github.com/abdelrahman-ah1/Dinylo_cashier" data-i18n="viewSource">شوف الكود</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-i18n="footer">© ٢٠٢٦ عبدالرحمن أحمد عبدالعزيز · </span><a href="index.html" data-i18n="backHome">ارجع للموقع الشخصي</a></div></footer>
+
+<script>
+window.SITE_I18N={ar:{archAlt:'معمارية دينيلو',archDesc:'أجهزة نقاط البيع، وموبايلات الطلب الذاتي بالـ QR، وشاشة المطبخ، كلها React، بتتصل بخدمة Node.js عن طريق REST وWebSockets على شبكة الفرع. الخدمة بتخزن البيانات في MongoDB، وبتطبع الإيصالات وتذاكر المطبخ على طابعات حرارية بـ ESC/POS على منفذ TCP رقم 9100، وبتبعت التعديلات لمركز الإدارة السحابي عن طريق صندوق صادر بيشتغل أوفلاين ويعيد إرسالها على الإنترنت بعد انقطاع الاتصال.',skipMain:'تخطَّ إلى المحتوى',
+  metaDesc:'دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.',ogAlt:'لوحة نقاط البيع في دينيلو',
+  docTitle:'دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد',
+  navWork:'أهم الشغل',liveDemo:'العرض المباشر',source:'الكود',
+  eyebrow:'دراسة حالة لمشروع · شغل فردي · سبتمبر ٢٠٢٦',title:'دينيلو: نظام نقاط البيع وشاشة المطبخ',
+  lead:'نظام لإدارة المطاعم معمول حول اللحظة اللي الطلب فيها يخرج من الترابيزة ويوصل للمطبخ. المشروع بيحوّل مواصفات واضحة لنظام POS سريع، وشاشة مطبخ، وطلب ذاتي بالـ QR، وتتبع موثوق للمخزون.',
+  download:'نزّل السيرة الذاتية',email:'راسلني',backHome:'ارجع للموقع الشخصي',
+  heroAlt:'نظرة عامة على المخزون ونقطة البيع في دينيلو',
+  galleryTitle:'شاشات المنتج',galleryIntro:'النظام بيربط الصالة والمطبخ والتقارير والإدارة السحابية وسجل المراجعة في واجهة تشغيل واحدة.',
+  galleryKds:'نظام عرض المطبخ',galleryOrders:'إدارة الطلبات وحركة الطاولات',galleryEod:'تقارير نهاية اليوم',galleryCloud:'مركز الإدارة السحابية',galleryAudit:'سجل المراجعة وتاريخ التشغيل',
+  altKds:'شاشة نظام عرض المطبخ في دينيلو',altOrders:'شاشة إدارة طلبات المطعم في دينيلو',altEod:'شاشة تقرير نهاية اليوم في دينيلو',altCloud:'شاشة مركز الإدارة السحابية في دينيلو',altAudit:'شاشة سجل المراجعة في دينيلو',
+  overviewTitle:'النظام بيعمل إيه',overviewIntro:'دورة التشغيل الأساسية بتخلي الصالة والمطبخ والمخزون متزامنين من غير ما الفريق يستنى تحديث الصفحة.',
+  card1Title:'الطاولات ودورة الطلب',card1Text:'الفريق يقدر يدير الطاولات وينقل الطلب بين حالات: اتسجل، تحت التجهيز، جاهز، واتسلّم. الطلب بالـ QR بيدخل نفس الدورة بدل ما يعمل طابور منفصل.',
+  card2Title:'تحديثات المطبخ في الوقت الحقيقي',card2Text:'الطلبات بتوصل لشاشة المطبخ في أقل من ثانية عن طريق WebSockets، فالتذكرة الجديدة بتظهر والفريق لسه بيجهز الحالية.',
+  card3Title:'إعادة المزامنة والصندوق الأوفلاين',card3Text:'إعادة المزامنة التلقائية بترجع الشاشة لحالتها بعد انقطاع الاتصال. والصندوق الأوفلاين بيحفظ العمليات لحد ما السيرفر يرجع متاح.',
+  card4Title:'الإيصالات والمراجعة والمخزون',card4Text:'النظام بيطبع الإيصالات، وبيسجل سجل مراجعة، وبيخصم المخزون حسب الوصفة عشان الطلب ينعكس على التشغيل والمبيعات.',
+  archTitle:'المعمارية',
+  archIntro:'كل الشاشات بتكلم خدمة Node.js واحدة. الطلبات بتتحرك على شبكة الفرع في أقل من ثانية، والطابعات بتتشغل مباشرة، والعمليات اللي مش قادرة توصل للسحابة بتستنى في صندوق أوفلاين.',
+  archCaption:'الخطوط المتصلة جوه المطعم؛ الخط المتقطع بيعدي على الإنترنت وممكن يتقطع.',
+  howTitle:'اشتغلت إزاي',roleTitle:'مشروع فردي',
+  roleText:'بنيته لوحدي من الأول للآخر: الـ SRS، وواجهة React، وخدمة Node.js وWebSocket، ونموذج بيانات MongoDB، وجسر طباعة ESC/POS.',
+  hardTitle:'الجزء الصعب: إني ألاقي الـ bottleneck',
+  hardText:'كتابة الخصائص كانت الجزء السهل. الصعب كان إني ألاقي إيه اللي بطيء أو بايظ وليه. كنت بتعامل مع كل مشكلة بنفس الطريقة: أوصل لمصدرها، أختار خوارزمية مناسبة، وأختبر لحد ما الحل يثبت.',
+  engineeringTitle:'التركيز الهندسي',
+  detail1:'المواصفات حدّدت الطاولات وحالات الطلب والطلب الذاتي بالـ QR والإيصالات وسجل المراجعة وسلوك المخزون حسب الوصفة قبل التنفيذ.',
+  detail2:'مسار المطبخ بيستخدم WebSockets لتحديثات أقل من ثانية، مع إعادة مزامنة تلقائية لاسترجاع الحالة الحالية بعد إعادة الاتصال.',
+  detail3:'الصندوق الأوفلاين بيفصل نية المستخدم عن توفر الشبكة، فمشاكل الاتصال المؤقتة ما بتضيعش عملية طلب من غير ما حد يعرف.',
+  detail4:'المشروع بيجمع واجهة React، وطبقة خدمة Node.js، وتخزين MongoDB، وملاحظات التشغيل من شاشة المطبخ.',
+  stackLabel:'التقنيات المستخدمة',
+  srsTitle:'نطاق SRS v1.0',srsIntro:'نطاق التنفيذ متقسم لأربع مراحل، من تشغيل المطعم متعدد المستأجرين لحد تكامل الأجهزة وسير عمل المخزون الموثوق.',
+  phase1Title:'المرحلة ١ · نظام POS متعدد المستأجرين وإدارة الطاولات',phase1a:'نموذج بيانات متعدد المستأجرين: tenants ← branches ← tables / menu_items / orders / payments.',phase1b:'REST API للقائمة والطاولات والطلبات والعناصر وتقدم الحالة.',phase1c:'متابعة مخطط الطاولات بحالات متاحة ومشغولة ومتسخة.',
+  phase2Title:'المرحلة ٢ · شاشة المطبخ والمزامنة الفورية',phase2a:'مركز WebSocket محلي بيوصل تحديثات الطلبات في <strong>أقل من ثانية</strong> ومن غير polling على شبكة الفرع.',phase2b:'دورة الطلب: placed → in_prep → ready → served، مع إغلاق تلقائي لما كل العناصر تتقدم.',phase2c:'تنبيه وصول الطلب لشاشة المطبخ (FR-3.6): نغمة وصول مولّدة باستخدام Web Audio API.',phase2d:'تقوية إعادة مزامنة WebSocket (FR-4.3): مطابقة تلقائية للطلبات النشطة بعد إعادة الاتصال.',phase2e:'صندوق العمليات الأوفلاين وطابور الإعادة (FR-4.4): يحفظ الكتابات وقت انقطاع WAN ويزامنها مع السحابة بعد الاتصال.',
+  phase3Title:'المرحلة ٣ · تكامل الأجهزة (FR-5.1–FR-5.5)',phase3a:'مولّد ESC/POS وجسر الشبكة على TCP port 9100: ينسّق ويرسل بيانات ESC/POS الخام لطابعات الإيصالات الحرارية.',phase3b:'طباعة تذكرة المطبخ تلقائيًا (FR-5.1): تُرسل فور تسجيل الطلب.',phase3c:'طباعة إيصال الضريبة للعميل (FR-5.2): تُرسل بعد إتمام الدفع مع التفاصيل وضريبة القيمة المضافة.',phase3d:'نبضة فتح درج الكاشير (FR-5.3): الأمر ESC p 0 25 250 تلقائيًا مع الدفع النقدي.',phase3e:'منع تكرار الدفع (NFR-8): idempotency_key ينشئه العميل لمنع الخصم المكرر.',phase3f:'نافذة طابور الأجهزة التفاعلية: معاينة الإيصال الحراري المنسق وتشغيل الفتح أو اختبار الطباعة يدويًا.',
+  phase4Title:'المرحلة ٤ · المخزون والوصفات ونهاية اليوم والإضافات (FR-6.1–FR-6.5)',phase4a:'إدارة الوصفات (FR-6.1): ربط عناصر القائمة بكميات المكونات الخام.',phase4b:'خصم المخزون تلقائيًا (FR-6.2): تقليل كميات المكونات تلقائيًا عند تسجيل الطلبات.',phase4c:'تنبيهات انخفاض المخزون (FR-6.3): تحذيرات مرئية وتنبيهات WebSocket عند النزول تحت الحد.',phase4d:'تقرير مطابقة نهاية اليوم (FR-6.4): إجمالي وصافي الإيراد، والضريبة، وتقسيم النقدي مقابل البطاقة، والإلغاءات، والاستهلاك النظري للمكونات.',phase4e:'الطلب الذاتي من الطاولة بالـ QR (FR-6.5): واجهة موبايل للضيف على المسار /order/:branchId/:tableId.',
+  contactTitle:'حابب نتكلم عن المشروع؟',contactText:'أقدر أشرح دورة الطلب، والتعامل مع إعادة الاتصال، أو نموذج المخزون.',contactButton:'ابدأ محادثة',viewSource:'شوف الكود',
+  footer:'© ٢٠٢٦ عبدالرحمن أحمد عبدالعزيز · '
+}};
+</script>
+<script src="../site.js"></script>
+</body>
+</html>

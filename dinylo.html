@@ -6,11 +6,16 @@
 <title data-i18n="docTitle">Dinylo POS and Kitchen Display Case Study | Abdelrahman Ahmed</title>
 <meta name="description" content="Case study: Dinylo, a React, Node.js and MongoDB restaurant POS with a real-time kitchen display, offline outbox, WebSocket resync and receipt printing.">
 <link rel="canonical" href="https://abdelrahman1.me/dinylo.html">
+<link rel="alternate" hreflang="en" href="https://abdelrahman1.me/dinylo.html">
+<link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/dinylo.html">
+<link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/dinylo.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Abdelrahman Ahmed Abdelazeez">
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
 <meta property="og:site_name" content="Abdelrahman Ahmed Abdelazeez">
 <meta property="og:url" content="https://abdelrahman1.me/dinylo.html">
 <meta property="og:title" content="Dinylo POS and Kitchen Display Case Study | Abdelrahman Ahmed">
@@ -29,7 +34,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script>!function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);if(localStorage.getItem("language")==="ar"){d.lang="ar-EG";d.dir="rtl"}}catch(e){}}(document.documentElement)</script>
+<script>!function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var a=document.querySelector('link[rel="alternate"][hreflang="ar"]');if(a&&d.lang==="en"&&localStorage.getItem("language")==="ar")location.replace(new URL(a.href).pathname+location.hash)}catch(e){}}(document.documentElement)</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -99,8 +104,8 @@
       <figure class="arch">
         <div class="arch-scroll">
           <svg class="arch-wide" viewBox="0 0 960 400" role="img" aria-labelledby="arch-t arch-d" direction="ltr">
-            <title id="arch-t">Dinylo architecture</title>
-            <desc id="arch-d">POS terminals, QR self-ordering phones and the kitchen display, all React, connect to a Node.js service over REST and WebSockets on the branch network. The service stores data in MongoDB, prints receipts and kitchen tickets on thermal printers over ESC/POS on TCP port 9100, and sends writes to the cloud administration hub through an offline outbox that replays them over the internet after an outage.</desc>
+            <title id="arch-t" data-i18n="archAlt">Dinylo architecture</title>
+            <desc id="arch-d" data-i18n="archDesc">POS terminals, QR self-ordering phones and the kitchen display, all React, connect to a Node.js service over REST and WebSockets on the branch network. The service stores data in MongoDB, prints receipts and kitchen tickets on thermal printers over ESC/POS on TCP port 9100, and sends writes to the cloud administration hub through an offline outbox that replays them over the internet after an outage.</desc>
             <defs>
               <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
             </defs>
@@ -131,7 +136,7 @@
             </g>
           </svg>
           <svg class="arch-tall" viewBox="0 0 360 480" role="img" aria-labelledby="arch-t2 arch-d" direction="ltr">
-            <title id="arch-t2">Dinylo architecture</title>
+            <title id="arch-t2" data-i18n="archAlt">Dinylo architecture</title>
             <defs>
               <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
             </defs>
@@ -253,7 +258,8 @@
 <footer><div class="wrap"><span data-i18n="footer">© 2026 Abdelrahman Ahmed Abdelazeez · </span><a href="index.html" data-i18n="backHome">Back to portfolio</a></div></footer>
 
 <script>
-window.SITE_I18N={ar:{
+window.SITE_I18N={ar:{archAlt:'معمارية دينيلو',archDesc:'أجهزة نقاط البيع، وموبايلات الطلب الذاتي بالـ QR، وشاشة المطبخ، كلها React، بتتصل بخدمة Node.js عن طريق REST وWebSockets على شبكة الفرع. الخدمة بتخزن البيانات في MongoDB، وبتطبع الإيصالات وتذاكر المطبخ على طابعات حرارية بـ ESC/POS على منفذ TCP رقم 9100، وبتبعت التعديلات لمركز الإدارة السحابي عن طريق صندوق صادر بيشتغل أوفلاين ويعيد إرسالها على الإنترنت بعد انقطاع الاتصال.',skipMain:'تخطَّ إلى المحتوى',
+  metaDesc:'دراسة حالة: دينيلو، نظام نقاط بيع للمطاعم بـ React وNode.js وMongoDB مع شاشة مطبخ فورية، وصندوق أوفلاين، وإعادة مزامنة WebSocket، وطباعة إيصالات.',ogAlt:'لوحة نقاط البيع في دينيلو',
   docTitle:'دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد',
   navWork:'أهم الشغل',liveDemo:'العرض المباشر',source:'الكود',
   eyebrow:'دراسة حالة لمشروع · شغل فردي · سبتمبر ٢٠٢٦',title:'دينيلو: نظام نقاط البيع وشاشة المطبخ',
