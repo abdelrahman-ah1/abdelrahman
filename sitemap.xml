@@ -1,6 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://abdelrahman1.me/</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://abdelrahman1.me/zahra-medical.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://abdelrahman1.me/dinylo.html</loc><lastmod>2026-12-02</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://abdelrahman1.me/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/ar/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/zahra-medical.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/zahra-medical.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/zahra-medical.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/zahra-medical.html"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/ar/zahra-medical.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/zahra-medical.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/zahra-medical.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/zahra-medical.html"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/dinylo.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/dinylo.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/dinylo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/dinylo.html"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/ar/dinylo.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/dinylo.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/dinylo.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/dinylo.html"/>
+  </url>
 </urlset>
