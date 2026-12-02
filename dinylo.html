@@ -51,7 +51,7 @@
 
 <main id="main" class="cs">
   <div class="wrap">
-    <p class="eyebrow" data-i18n="eyebrow">Project case study · September 2026</p>
+    <p class="eyebrow" data-i18n="eyebrow">Project case study · Solo · September 2026</p>
     <h1 data-i18n="title">Dinylo POS and kitchen display</h1>
     <p class="lead" data-i18n="lead">A restaurant operations system designed around the moment an order leaves a table and reaches the kitchen. The build turns a formal product specification into a fast POS, kitchen display, QR self-ordering flow, and reliable stock trail.</p>
     <div class="btns">
@@ -88,6 +88,16 @@
         <article class="card"><h3 data-i18n="card2Title">Real-time kitchen updates</h3><p data-i18n="card2Text">Orders reach the kitchen display in under a second over WebSockets, so the next ticket is visible while the team is still preparing the current one.</p></article>
         <article class="card"><h3 data-i18n="card3Title">Resync and offline outbox</h3><p data-i18n="card3Text">Automatic resync recovers the display after a connection drop. An offline outbox holds actions safely until the server is reachable again.</p></article>
         <article class="card"><h3 data-i18n="card4Title">Receipts, audit, and stock</h3><p data-i18n="card4Text">The system prints receipts, records an audit log, and deducts stock by recipe so an order is reflected in operations as well as sales.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="howTitle">How I worked</h2>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="roleTitle">Solo build</h3><p data-i18n="roleText">I built it alone, end to end: the SRS, the React interface, the Node.js and WebSocket service, the MongoDB data model and the ESC/POS printer bridge.</p></article>
+        <article class="card"><h3 data-i18n="hardTitle">The hard part: finding the bottleneck</h3><p data-i18n="hardText">Writing features was the easy part. The hard part was finding what was slow or broken, and why. I handled each problem the same way: trace it to its source, choose a suitable algorithm, then test until the fix holds.</p></article>
       </div>
     </div>
   </section>
@@ -175,7 +185,7 @@
 window.SITE_I18N={ar:{
   docTitle:'دراسة حالة: دينيلو لنقاط البيع وشاشة المطبخ | عبدالرحمن أحمد',
   navWork:'أهم الشغل',liveDemo:'العرض المباشر',source:'الكود',
-  eyebrow:'دراسة حالة لمشروع · سبتمبر ٢٠٢٦',title:'دينيلو: نظام نقاط البيع وشاشة المطبخ',
+  eyebrow:'دراسة حالة لمشروع · شغل فردي · سبتمبر ٢٠٢٦',title:'دينيلو: نظام نقاط البيع وشاشة المطبخ',
   lead:'نظام لإدارة المطاعم معمول حول اللحظة اللي الطلب فيها يخرج من الترابيزة ويوصل للمطبخ. المشروع بيحوّل مواصفات واضحة لنظام POS سريع، وشاشة مطبخ، وطلب ذاتي بالـ QR، وتتبع موثوق للمخزون.',
   download:'نزّل السيرة الذاتية',email:'راسلني',backHome:'ارجع للموقع الشخصي',
   heroAlt:'نظرة عامة على المخزون ونقطة البيع في دينيلو',
@@ -187,6 +197,10 @@ window.SITE_I18N={ar:{
   card2Title:'تحديثات المطبخ في الوقت الحقيقي',card2Text:'الطلبات بتوصل لشاشة المطبخ في أقل من ثانية عن طريق WebSockets، فالتذكرة الجديدة بتظهر والفريق لسه بيجهز الحالية.',
   card3Title:'إعادة المزامنة والصندوق الأوفلاين',card3Text:'إعادة المزامنة التلقائية بترجع الشاشة لحالتها بعد انقطاع الاتصال. والصندوق الأوفلاين بيحفظ العمليات لحد ما السيرفر يرجع متاح.',
   card4Title:'الإيصالات والمراجعة والمخزون',card4Text:'النظام بيطبع الإيصالات، وبيسجل سجل مراجعة، وبيخصم المخزون حسب الوصفة عشان الطلب ينعكس على التشغيل والمبيعات.',
+  howTitle:'اشتغلت إزاي',roleTitle:'مشروع فردي',
+  roleText:'بنيته لوحدي من الأول للآخر: الـ SRS، وواجهة React، وخدمة Node.js وWebSocket، ونموذج بيانات MongoDB، وجسر طباعة ESC/POS.',
+  hardTitle:'الجزء الصعب: إني ألاقي الـ bottleneck',
+  hardText:'كتابة الخصائص كانت الجزء السهل. الصعب كان إني ألاقي إيه اللي بطيء أو بايظ وليه. كنت بتعامل مع كل مشكلة بنفس الطريقة: أوصل لمصدرها، أختار خوارزمية مناسبة، وأختبر لحد ما الحل يثبت.',
   engineeringTitle:'التركيز الهندسي',
   detail1:'المواصفات حدّدت الطاولات وحالات الطلب والطلب الذاتي بالـ QR والإيصالات وسجل المراجعة وسلوك المخزون حسب الوصفة قبل التنفيذ.',
   detail2:'مسار المطبخ بيستخدم WebSockets لتحديثات أقل من ثانية، مع إعادة مزامنة تلقائية لاسترجاع الحالة الحالية بعد إعادة الاتصال.',
