@@ -94,6 +94,77 @@
 
   <section>
     <div class="wrap">
+      <h2 data-i18n="archTitle">Architecture</h2>
+      <p class="intro" data-i18n="archIntro">Every screen talks to one Node.js service. Orders move over the branch network in under a second, printers are driven directly, and writes that can't reach the cloud wait in an outbox.</p>
+      <figure class="arch">
+        <div class="arch-scroll">
+          <svg class="arch-wide" viewBox="0 0 960 400" role="img" aria-labelledby="arch-t arch-d" direction="ltr">
+            <title id="arch-t">Dinylo architecture</title>
+            <desc id="arch-d">POS terminals, QR self-ordering phones and the kitchen display, all React, connect to a Node.js service over REST and WebSockets on the branch network. The service stores data in MongoDB, prints receipts and kitchen tickets on thermal printers over ESC/POS on TCP port 9100, and sends writes to the cloud administration hub through an offline outbox that replays them over the internet after an outage.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+            <g class="arch-edge">
+              <path d="M222 75C300 75 300 185 378 185" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M222 195L378 195" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M222 315C300 315 300 205 378 205" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path d="M490 252L490 308" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <path class="arch-wan" d="M602 172C670 172 670 75 738 75" marker-end="url(#arrow)"/>
+              <path d="M602 218C670 218 670 315 738 315" marker-end="url(#arrow)"/>
+            </g>
+            <g class="arch-label">
+              <text x="240" y="44">REST + WebSocket</text>
+              <text x="240" y="62">branch LAN · under 1 s</text>
+              <text x="690" y="150">Offline outbox</text>
+              <text x="690" y="168">replays over WAN</text>
+              <text x="690" y="244">ESC/POS</text>
+              <text x="690" y="262">TCP port 9100</text>
+            </g>
+            <g class="arch-node">
+              <rect x="20" y="40" width="200" height="70" rx="12"/><text x="120" y="70" text-anchor="middle" class="t">POS terminals</text><text x="120" y="92" text-anchor="middle" class="s">React</text>
+              <rect x="20" y="160" width="200" height="70" rx="12"/><text x="120" y="190" text-anchor="middle" class="t">QR self-ordering</text><text x="120" y="212" text-anchor="middle" class="s">Guest phones · React</text>
+              <rect x="20" y="280" width="200" height="70" rx="12"/><text x="120" y="310" text-anchor="middle" class="t">Kitchen display</text><text x="120" y="332" text-anchor="middle" class="s">React · audio alert</text>
+              <rect class="core" x="380" y="148" width="220" height="104" rx="14"/><text x="490" y="190" text-anchor="middle" class="t">Node.js service</text><text x="490" y="214" text-anchor="middle" class="s">REST API · WebSocket hub</text>
+              <rect x="400" y="310" width="180" height="60" rx="12"/><text x="490" y="345" text-anchor="middle" class="t">MongoDB</text>
+              <rect x="740" y="40" width="200" height="70" rx="12"/><text x="840" y="70" text-anchor="middle" class="t">Cloud admin hub</text><text x="840" y="92" text-anchor="middle" class="s">Tenants and branches</text>
+              <rect x="740" y="280" width="200" height="70" rx="12"/><text x="840" y="310" text-anchor="middle" class="t">Thermal printers</text><text x="840" y="332" text-anchor="middle" class="s">Receipts · tickets · cash drawer</text>
+            </g>
+          </svg>
+          <svg class="arch-tall" viewBox="0 0 360 480" role="img" aria-labelledby="arch-t2 arch-d" direction="ltr">
+            <title id="arch-t2">Dinylo architecture</title>
+            <defs>
+              <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arch-head" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+            <g class="arch-edge">
+              <path d="M60 76L160 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M180 76L180 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M300 76L200 148" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M120 226L86 288" marker-start="url(#arrow2)" marker-end="url(#arrow2)"/>
+              <path d="M240 226L274 288" marker-end="url(#arrow2)"/>
+              <path class="arch-wan" d="M180 226L180 408" marker-end="url(#arrow2)"/>
+            </g>
+            <g class="arch-label">
+              <text x="180" y="116" text-anchor="middle">REST + WebSocket · LAN · under 1 s</text>
+              <text x="180" y="388" text-anchor="middle">Offline outbox · WAN</text>
+            </g>
+            <g class="arch-node">
+              <rect x="4" y="10" width="112" height="64" rx="10"/><text x="60" y="38" text-anchor="middle" class="t">POS terminals</text><text x="60" y="58" text-anchor="middle" class="s">React</text>
+              <rect x="124" y="10" width="112" height="64" rx="10"/><text x="180" y="38" text-anchor="middle" class="t">QR ordering</text><text x="180" y="58" text-anchor="middle" class="s">Guest phones</text>
+              <rect x="244" y="10" width="112" height="64" rx="10"/><text x="300" y="38" text-anchor="middle" class="t">Kitchen display</text><text x="300" y="58" text-anchor="middle" class="s">Audio alert</text>
+              <rect class="core" x="70" y="150" width="220" height="74" rx="12"/><text x="180" y="182" text-anchor="middle" class="t">Node.js service</text><text x="180" y="204" text-anchor="middle" class="s">REST API · WebSocket hub</text>
+              <rect x="4" y="290" width="160" height="70" rx="10"/><text x="84" y="330" text-anchor="middle" class="t">MongoDB</text>
+              <rect x="196" y="290" width="160" height="70" rx="10"/><text x="276" y="318" text-anchor="middle" class="t">Thermal printers</text><text x="276" y="340" text-anchor="middle" class="s">ESC/POS · TCP 9100</text>
+              <rect x="70" y="410" width="220" height="64" rx="10"/><text x="180" y="437" text-anchor="middle" class="t">Cloud admin hub</text><text x="180" y="458" text-anchor="middle" class="s">Tenants and branches</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption data-i18n="archCaption">Solid lines stay inside the restaurant; the dashed line crosses the internet and can be interrupted.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <h2 data-i18n="howTitle">How I worked</h2>
       <div class="grid">
         <article class="card"><h3 data-i18n="roleTitle">Solo build</h3><p data-i18n="roleText">I built it alone, end to end: the SRS, the React interface, the Node.js and WebSocket service, the MongoDB data model and the ESC/POS printer bridge.</p></article>
@@ -197,6 +268,9 @@ window.SITE_I18N={ar:{
   card2Title:'تحديثات المطبخ في الوقت الحقيقي',card2Text:'الطلبات بتوصل لشاشة المطبخ في أقل من ثانية عن طريق WebSockets، فالتذكرة الجديدة بتظهر والفريق لسه بيجهز الحالية.',
   card3Title:'إعادة المزامنة والصندوق الأوفلاين',card3Text:'إعادة المزامنة التلقائية بترجع الشاشة لحالتها بعد انقطاع الاتصال. والصندوق الأوفلاين بيحفظ العمليات لحد ما السيرفر يرجع متاح.',
   card4Title:'الإيصالات والمراجعة والمخزون',card4Text:'النظام بيطبع الإيصالات، وبيسجل سجل مراجعة، وبيخصم المخزون حسب الوصفة عشان الطلب ينعكس على التشغيل والمبيعات.',
+  archTitle:'المعمارية',
+  archIntro:'كل الشاشات بتكلم خدمة Node.js واحدة. الطلبات بتتحرك على شبكة الفرع في أقل من ثانية، والطابعات بتتشغل مباشرة، والعمليات اللي مش قادرة توصل للسحابة بتستنى في صندوق أوفلاين.',
+  archCaption:'الخطوط المتصلة جوه المطعم؛ الخط المتقطع بيعدي على الإنترنت وممكن يتقطع.',
   howTitle:'اشتغلت إزاي',roleTitle:'مشروع فردي',
   roleText:'بنيته لوحدي من الأول للآخر: الـ SRS، وواجهة React، وخدمة Node.js وWebSocket، ونموذج بيانات MongoDB، وجسر طباعة ESC/POS.',
   hardTitle:'الجزء الصعب: إني ألاقي الـ bottleneck',
