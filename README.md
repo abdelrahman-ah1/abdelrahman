@@ -24,10 +24,25 @@ Then open http://localhost:8000.
 
 ## Layout
 
-- `index.html`: home page, with the English/Arabic text and theme toggle
-- `assets/`: project images and the social share preview
+- `index.html`: home page (page-specific styles and motion are inline)
+- `zahra-medical.html`, `dinylo.html`: case studies
+- `404.html`: shown by GitHub Pages for missing URLs (uses absolute paths)
+- `site.css`: shared colours, header, buttons, contact band, footer and case-study layout
+- `site.js`: shared light/dark theme toggle and English/Arabic switching
+- `cv.html`: web version of the CV (not linked from the site)
+- `assets/`: project images and social share cards
 - `Abdelrahman_CV.pdf`, `Abdelrahman_CV.docx`: the CV
 - `sitemap.xml`, `robots.txt`: search engine files
+
+## Translations
+
+English is written directly in the HTML. Each translatable element carries a key:
+
+- `data-i18n="key"` replaces the text
+- `data-i18n-html="key"` replaces the inner HTML (only for strings with inline tags such as `<strong>`)
+- `data-i18n-attr="alt:key"` replaces an attribute
+
+The Arabic for those keys lives in `window.SITE_I18N.ar` in a small script near the bottom of each page. To add or change text, edit the HTML and add the same key to the Arabic list. Links and URLs stay in the HTML only, so the two languages can't point to different places.
 
 ## Contact
 
