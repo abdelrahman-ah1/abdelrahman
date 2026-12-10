@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<!-- Generated from /runsight.html by .github/scripts/build-ar.js. Edit the English page and its Arabic dictionary, then run the script. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="docTitle">دراسة حالة: RunSight لتصوّر تنفيذ الكود | عبدالرحمن أحمد</title>
+<meta name="description" content="دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.">
+<link rel="canonical" href="https://abdelrahman1.me/ar/runsight.html">
+<link rel="alternate" hreflang="en" href="https://abdelrahman1.me/runsight.html">
+<link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/runsight.html">
+<link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/runsight.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Abdelrahman Ahmed Abdelazeez">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="Abdelrahman Ahmed Abdelazeez">
+<meta property="og:url" content="https://abdelrahman1.me/ar/runsight.html">
+<meta property="og:title" content="دراسة حالة: RunSight لتصوّر تنفيذ الكود | عبدالرحمن أحمد">
+<meta property="og:description" content="دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.">
+<meta property="og:image" content="https://abdelrahman1.me/assets/og-runsight.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RunSight وهو بيعدّي على برنامج قائمة مرتبطة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دراسة حالة: RunSight لتصوّر تنفيذ الكود | عبدالرحمن أحمد">
+<meta name="twitter:description" content="دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.">
+<meta name="twitter:image" content="https://abdelrahman1.me/assets/og-runsight.jpg">
+<meta name="twitter:image:alt" content="RunSight وهو بيعدّي على برنامج قائمة مرتبطة">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"RunSight لتصوّر تنفيذ الكود","description":"دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.","url":"https://abdelrahman1.me/ar/runsight.html","mainEntityOfPage":"https://abdelrahman1.me/ar/runsight.html","inLanguage":"ar","author":{"@id":"https://abdelrahman1.me/#person"},"image":"https://abdelrahman1.me/assets/og-runsight.jpg"}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>!function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var a=document.querySelector('link[rel="alternate"][hreflang="ar"]');if(a&&d.lang==="en"&&localStorage.getItem("language")==="ar")location.replace(new URL(a.href).pathname+location.hash)}catch(e){}}(document.documentElement)</script>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skipMain">تخطَّ إلى المحتوى</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdelrahman Ahmed</a>
+    <nav aria-label="Project">
+      <a href="index.html#work" data-i18n="navWork">أهم الشغل</a>
+      <a href="https://runsight.tech/" data-i18n="liveDemo">العرض المباشر</a>
+      <a href="https://github.com/abdelrahman-ah1/run-sight" data-i18n="source">الكود</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="theme" type="button">Theme</button>
+      <button class="chip" id="language" type="button" lang="en" aria-label="Read this page in English">English</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="cs">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">دراسة حالة لمشروع · شغل فردي · نوفمبر – ديسمبر ٢٠٢٦</p>
+    <h1 data-i18n="title">RunSight لتصوّر تنفيذ الكود</h1>
+    <p class="lead" data-i18n="lead">تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة، وبعدين يعيد تشغيله للأمام وللخلف، وكل متغير وكائن ومؤشر مرسوم في مكانه.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://runsight.tech/" data-i18n="liveDemo">العرض المباشر</a>
+      <a class="btn" href="https://github.com/abdelrahman-ah1/run-sight" data-i18n="source">الكود</a>
+      <a class="btn" href="../Abdelrahman_CV.pdf" download data-i18n="download">نزّل السيرة الذاتية</a>
+      <a class="btn" href="mailto:abdelrahmanah06@gmail.com" data-i18n="email">راسلني</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="galleryTitle">شاشات المنتج</h2>
+      <p class="intro" data-i18n="galleryIntro">الصور مأخوذة من الموقع الشغال runsight.tech، من مثالَي القائمة المرتبطة والـ quicksort الجاهزين فيه.</p>
+      <div class="gallery">
+        <figure><img src="../assets/runsight-home.webp" width="1540" height="1005" decoding="async" alt="الصفحة الرئيسية لـ RunSight فيها تسعة برامج أمثلة" data-i18n-attr="alt:altHome"><figcaption data-i18n="galleryHome">ابدأ من مثال، أو اكتب برنامجك</figcaption></figure>
+        <figure><img src="../assets/runsight-step.webp" width="1440" height="836" loading="lazy" decoding="async" alt="RunSight في منتصف التشغيل: إطار استدعاء وعقدتين من القائمة وسطر الكود اللي اتنفّذ" data-i18n-attr="alt:altStep"><figcaption data-i18n="galleryStep">الخطوة ١٥ من ٣٠: إطار استدعاء والكائنات اللي عملها</figcaption></figure>
+        <figure><img src="../assets/runsight-structure.webp" width="1440" height="755" loading="lazy" decoding="async" alt="عرض الهيكل في RunSight لقائمة مرتبطة دائرية من أربع عقد" data-i18n-attr="alt:altStructure"><figcaption data-i18n="galleryStructure">عرض الهيكل في آخر خطوة: أربع عقد، وآخر واحدة بترجع لأول واحدة</figcaption></figure>
+        <figure><img src="../assets/runsight-cost.webp" width="902" height="339" loading="lazy" decoding="async" alt="لوحة التكلفة في RunSight بعدد الاستدعاءات والأسطر المنفّذة لكل دالة" data-i18n-attr="alt:altCost"><figcaption data-i18n="galleryCost">لوحة التكلفة لتشغيل quicksort: عدد الاستدعاءات والأسطر المنفّذة لكل دالة</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="scopeTitle">إيه اللي بنيته</h2>
+      <p class="intro" data-i18n="scopeIntro">طريقتين لالتقاط التشغيل، وصيغة ملف واحدة بينهم، وإعادة تشغيل مبتشغّلش البرنامج تاني.</p>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="card1Title">التقاط للغتين</h3><p data-i18n="card1Text">كود Python بيتتبّع مباشرة. وC++ بيشتغل جوه gdb سطر سطر. الاتنين بيكتبوا نفس شكل اللقطة: إطارات ومتغيرات وheap، فالمتصفح مش فارق معاه اللغة.</p></article>
+        <article class="card"><h3 data-i18n="card2Title">إعادة التشغيل في المتصفح</h3><p data-i18n="card2Text">البرنامج بيشتغل مرة واحدة والتسجيل ملف. الخطوة مجرد index جواه، فالرجوع لورا مبيشغّلش حاجة تاني. القفز لخطوة عشوائية في تسجيل من ٢٠٠٠ حدث أخد ٠٫٠٨ ميكروثانية في المتوسط على Node.</p></article>
+        <article class="card"><h3 data-i18n="card3Title">صيغة تسجيل فضلت صغيرة</h3><p data-i18n="card3Text">كل كائن مختلف في الـ heap بيتخزن مرة واحدة والخطوات بتشاور عليه. تشغيل من ٣٦٧ خطوة نزل من ٦٫٦٨ ميجا لـ ٠٫٣٩ ميجا، وقائمة مرتبطة من ٢٠٠٠ خطوة من ٤٫٨٢ لـ ١٫٢٠ ميجا. والكاتب بيفك الملف اللي كتبه ويقارنه، ولو فشل بيرجع للصيغة العادية.</p></article>
+        <article class="card"><h3 data-i18n="card4Title">تكلفة التشغيل</h3><p data-i18n="card4Text">لوحة التكلفة بتعدّ الاستدعاءات والمدخلات المختلفة وأعمق تداخل والأسطر المنفّذة لكل دالة، وبتعرض الأسطر اللي اتنفّذت أكتر، فتشوف الشغل في الـ quicksort رايح فين.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="howTitle">اشتغلت إزاي</h2>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="roleTitle">مشروع فردي</h3><p data-i18n="roleText">كنت المطور الوحيد. كتبت الخطة، وعقد صيغة التتبع بين الالتقاط وإعادة التشغيل، والواجهة الأمامية بـ React وTypeScript، والالتقاط بـ Python وC++، والنشر على runsight.tech. وفيه اختبارات Python واختبارات وحدات للواجهة واختبارات متصفح.</p></article>
+        <article class="card"><h3 data-i18n="hardTitle">الجزء الصعب: إني أعرف الوقت رايح فين</h3><p data-i18n="hardText">في متتبّع C++، نداء بيحلّ المسارات كان بيتعمل مع كل رمز، وكان ٦٥٪ من وقت التتبع في تشغيل من ٢٧٨ حدث، حوالي ٥٤ ألف نداء. حطيت له cache بإسم الملف وانحلّت. وفي الواجهة، رسم الخطوة كان أغلى من الوصول لها، فعملت cache لتوجيه الأسهم حسب الروابط اللي بيعتمد عليها، وبقيت أعيد رسم سطرين من الكود في كل خطوة بدل الملف كله.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap details">
+      <h2 data-i18n="engineeringTitle">التركيز الهندسي</h2>
+      <div>
+        <ul>
+          <li data-i18n="detail1">قيم C++ بتيجي من gdb: الهوية هي العنوان، والكتلة بتتعلّم إنها اتحررت بس لما نداء allocator متراقَب يشوفها اتحررت. وده اللي بيخلّي رسم use-after-free ممكن.</li>
+          <li data-i18n="detail2">نفس برنامج C++ بيشتغل كمان native تحت AddressSanitizer وUndefinedBehaviorSanitizer وLeakSanitizer، عشان يلقط اللي الخطو خطوة خطوة مش هيشوفه.</li>
+          <li data-i18n="detail3">في برنامج من ٢٥٠٠ سطر والـ CPU متبطّأ ست مرات، زمن الـ seek عند الـ p95 نزل من ١٥٤ لـ ٦٦٫٥ ملي ثانية بعد ما لوحة الكود بطلت تعيد رسم كل سطر.</li>
+          <li data-i18n="detail4">حدود معروفة: القارئ بيقف عند ١٠٬٠٠٠ حدث أو ٢٠ ميبيبايت، وحاويات STL غير string وvector بتظهر كصندوق عليه اسم النوع وفاضي من جوه.</li>
+        </ul>
+        <p class="intro" data-i18n="postsIntro">القياسات والتفكير ورا القرارات مكتوبين في ثلاث مقالات:</p>
+        <ul>
+          <li><a href="https://dev.to/abdelrahman_ah1/deduplicating-execution-traces-in-typescript-67-mb-down-to-04-mb-4hca" data-i18n="post1">إزالة التكرار من تسجيلات التنفيذ بـ TypeScript: من ٦٫٧ ميجا لـ ٠٫٤ ميجا</a></li>
+          <li><a href="https://dev.to/abdelrahman_ah1/stepping-backwards-through-a-program-should-be-free-5571" data-i18n="post2">الرجوع لورا في برنامج المفروض يبقى ببلاش</a></li>
+          <li><a href="https://dev.to/abdelrahman_ah1/reading-gdb-like-a-map-5da9" data-i18n="post3">قراءة gdb زي الخريطة</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 data-i18n="contactTitle">حابب نتكلم عن RunSight؟</h2>
+      <p class="intro" data-i18n="contactText">أقدر أشرح صيغة التتبع، أو الالتقاط بـ gdb، أو إزاي إعادة التشغيل بتفضل سريعة.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:abdelrahmanah06@gmail.com" data-i18n="contactButton">ابدأ محادثة</a>
+        <a class="btn" href="https://runsight.tech/" data-i18n="liveDemo">العرض المباشر</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-i18n="footer">© ٢٠٢٦ عبدالرحمن أحمد عبدالعزيز · </span><a href="index.html" data-i18n="backHome">ارجع للموقع الشخصي</a></div></footer>
+
+<script>
+window.SITE_I18N={ar:{skipMain:'تخطَّ إلى المحتوى',
+  metaDesc:'دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.',
+  ogAlt:'RunSight وهو بيعدّي على برنامج قائمة مرتبطة',
+  docTitle:'دراسة حالة: RunSight لتصوّر تنفيذ الكود | عبدالرحمن أحمد',
+  navWork:'أهم الشغل',
+  liveDemo:'العرض المباشر',
+  source:'الكود',
+  eyebrow:'دراسة حالة لمشروع · شغل فردي · نوفمبر – ديسمبر ٢٠٢٦',
+  title:'RunSight لتصوّر تنفيذ الكود',
+  lead:'تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة، وبعدين يعيد تشغيله للأمام وللخلف، وكل متغير وكائن ومؤشر مرسوم في مكانه.',
+  download:'نزّل السيرة الذاتية',
+  email:'راسلني',
+  backHome:'ارجع للموقع الشخصي',
+  galleryTitle:'شاشات المنتج',
+  galleryIntro:'الصور مأخوذة من الموقع الشغال runsight.tech، من مثالَي القائمة المرتبطة والـ quicksort الجاهزين فيه.',
+  galleryHome:'ابدأ من مثال، أو اكتب برنامجك',
+  galleryStep:'الخطوة ١٥ من ٣٠: إطار استدعاء والكائنات اللي عملها',
+  galleryStructure:'عرض الهيكل في آخر خطوة: أربع عقد، وآخر واحدة بترجع لأول واحدة',
+  galleryCost:'لوحة التكلفة لتشغيل quicksort: عدد الاستدعاءات والأسطر المنفّذة لكل دالة',
+  altHome:'الصفحة الرئيسية لـ RunSight فيها تسعة برامج أمثلة',
+  altStep:'RunSight في منتصف التشغيل: إطار استدعاء وعقدتين من القائمة وسطر الكود اللي اتنفّذ',
+  altStructure:'عرض الهيكل في RunSight لقائمة مرتبطة دائرية من أربع عقد',
+  altCost:'لوحة التكلفة في RunSight بعدد الاستدعاءات والأسطر المنفّذة لكل دالة',
+  scopeTitle:'إيه اللي بنيته',
+  scopeIntro:'طريقتين لالتقاط التشغيل، وصيغة ملف واحدة بينهم، وإعادة تشغيل مبتشغّلش البرنامج تاني.',
+  card1Title:'التقاط للغتين',
+  card1Text:'كود Python بيتتبّع مباشرة. وC++ بيشتغل جوه gdb سطر سطر. الاتنين بيكتبوا نفس شكل اللقطة: إطارات ومتغيرات وheap، فالمتصفح مش فارق معاه اللغة.',
+  card2Title:'إعادة التشغيل في المتصفح',
+  card2Text:'البرنامج بيشتغل مرة واحدة والتسجيل ملف. الخطوة مجرد index جواه، فالرجوع لورا مبيشغّلش حاجة تاني. القفز لخطوة عشوائية في تسجيل من ٢٠٠٠ حدث أخد ٠٫٠٨ ميكروثانية في المتوسط على Node.',
+  card3Title:'صيغة تسجيل فضلت صغيرة',
+  card3Text:'كل كائن مختلف في الـ heap بيتخزن مرة واحدة والخطوات بتشاور عليه. تشغيل من ٣٦٧ خطوة نزل من ٦٫٦٨ ميجا لـ ٠٫٣٩ ميجا، وقائمة مرتبطة من ٢٠٠٠ خطوة من ٤٫٨٢ لـ ١٫٢٠ ميجا. والكاتب بيفك الملف اللي كتبه ويقارنه، ولو فشل بيرجع للصيغة العادية.',
+  card4Title:'تكلفة التشغيل',
+  card4Text:'لوحة التكلفة بتعدّ الاستدعاءات والمدخلات المختلفة وأعمق تداخل والأسطر المنفّذة لكل دالة، وبتعرض الأسطر اللي اتنفّذت أكتر، فتشوف الشغل في الـ quicksort رايح فين.',
+  howTitle:'اشتغلت إزاي',
+  roleTitle:'مشروع فردي',
+  roleText:'كنت المطور الوحيد. كتبت الخطة، وعقد صيغة التتبع بين الالتقاط وإعادة التشغيل، والواجهة الأمامية بـ React وTypeScript، والالتقاط بـ Python وC++، والنشر على runsight.tech. وفيه اختبارات Python واختبارات وحدات للواجهة واختبارات متصفح.',
+  hardTitle:'الجزء الصعب: إني أعرف الوقت رايح فين',
+  hardText:'في متتبّع C++، نداء بيحلّ المسارات كان بيتعمل مع كل رمز، وكان ٦٥٪ من وقت التتبع في تشغيل من ٢٧٨ حدث، حوالي ٥٤ ألف نداء. حطيت له cache بإسم الملف وانحلّت. وفي الواجهة، رسم الخطوة كان أغلى من الوصول لها، فعملت cache لتوجيه الأسهم حسب الروابط اللي بيعتمد عليها، وبقيت أعيد رسم سطرين من الكود في كل خطوة بدل الملف كله.',
+  engineeringTitle:'التركيز الهندسي',
+  detail1:'قيم C++ بتيجي من gdb: الهوية هي العنوان، والكتلة بتتعلّم إنها اتحررت بس لما نداء allocator متراقَب يشوفها اتحررت. وده اللي بيخلّي رسم use-after-free ممكن.',
+  detail2:'نفس برنامج C++ بيشتغل كمان native تحت AddressSanitizer وUndefinedBehaviorSanitizer وLeakSanitizer، عشان يلقط اللي الخطو خطوة خطوة مش هيشوفه.',
+  detail3:'في برنامج من ٢٥٠٠ سطر والـ CPU متبطّأ ست مرات، زمن الـ seek عند الـ p95 نزل من ١٥٤ لـ ٦٦٫٥ ملي ثانية بعد ما لوحة الكود بطلت تعيد رسم كل سطر.',
+  detail4:'حدود معروفة: القارئ بيقف عند ١٠٬٠٠٠ حدث أو ٢٠ ميبيبايت، وحاويات STL غير string وvector بتظهر كصندوق عليه اسم النوع وفاضي من جوه.',
+  postsIntro:'القياسات والتفكير ورا القرارات مكتوبين في ثلاث مقالات:',
+  post1:'إزالة التكرار من تسجيلات التنفيذ بـ TypeScript: من ٦٫٧ ميجا لـ ٠٫٤ ميجا',
+  post2:'الرجوع لورا في برنامج المفروض يبقى ببلاش',
+  post3:'قراءة gdb زي الخريطة',
+  contactTitle:'حابب نتكلم عن RunSight؟',
+  contactText:'أقدر أشرح صيغة التتبع، أو الالتقاط بـ gdb، أو إزاي إعادة التشغيل بتفضل سريعة.',
+  contactButton:'ابدأ محادثة',
+  footer:'© ٢٠٢٦ عبدالرحمن أحمد عبدالعزيز · '
+}};
+</script>
+<script src="../site.js"></script>
+</body>
+</html>
