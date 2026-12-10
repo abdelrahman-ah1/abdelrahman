@@ -42,4 +42,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/dinylo.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/dinylo.html"/>
   </url>
+  <url>
+    <loc>https://abdelrahman1.me/runsight.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/runsight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/runsight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/runsight.html"/>
+  </url>
+  <url>
+    <loc>https://abdelrahman1.me/ar/runsight.html</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://abdelrahman1.me/runsight.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/runsight.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/runsight.html"/>
+  </url>
 </urlset>

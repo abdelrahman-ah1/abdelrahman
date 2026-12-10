@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="docTitle">RunSight Case Study | Abdelrahman Ahmed</title>
+<meta name="description" content="Case study: RunSight, a web app that records a Python or C++ program once and replays it forwards and backwards. gdb capture, browser replay and a compact trace format.">
+<link rel="canonical" href="https://abdelrahman1.me/runsight.html">
+<link rel="alternate" hreflang="en" href="https://abdelrahman1.me/runsight.html">
+<link rel="alternate" hreflang="ar" href="https://abdelrahman1.me/ar/runsight.html">
+<link rel="alternate" hreflang="x-default" href="https://abdelrahman1.me/runsight.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Abdelrahman Ahmed Abdelazeez">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:site_name" content="Abdelrahman Ahmed Abdelazeez">
+<meta property="og:url" content="https://abdelrahman1.me/runsight.html">
+<meta property="og:title" content="RunSight Case Study | Abdelrahman Ahmed">
+<meta property="og:description" content="Case study: RunSight, a web app that records a Python or C++ program once and replays it forwards and backwards. gdb capture, browser replay and a compact trace format.">
+<meta property="og:image" content="https://abdelrahman1.me/assets/og-runsight.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RunSight stepping through a linked-list program">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RunSight Case Study | Abdelrahman Ahmed">
+<meta name="twitter:description" content="Case study: RunSight, a web app that records a Python or C++ program once and replays it forwards and backwards. gdb capture, browser replay and a compact trace format.">
+<meta name="twitter:image" content="https://abdelrahman1.me/assets/og-runsight.jpg">
+<meta name="twitter:image:alt" content="RunSight stepping through a linked-list program">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"RunSight code visualizer","description":"Case study: RunSight, a web app that records a Python or C++ program once and replays it forwards and backwards. gdb capture, browser replay and a compact trace format.","url":"https://abdelrahman1.me/runsight.html","mainEntityOfPage":"https://abdelrahman1.me/runsight.html","inLanguage":"en","author":{"@id":"https://abdelrahman1.me/#person"},"image":"https://abdelrahman1.me/assets/og-runsight.jpg","dateModified":"2026-12-10T19:00:00+02:00"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://abdelrahman1.me/"},{"@type":"ListItem","position":2,"name":"RunSight code visualizer","item":"https://abdelrahman1.me/runsight.html"}]},{"@type":"Person","@id":"https://abdelrahman1.me/#person","name":"Abdelrahman Ahmed Abdelazeez","url":"https://abdelrahman1.me/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>!function(d){d.classList.add("js");try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")d.setAttribute("data-theme",t);var a=document.querySelector('link[rel="alternate"][hreflang="ar"]');if(a&&d.lang==="en"&&localStorage.getItem("language")==="ar")location.replace(new URL(a.href).pathname+location.hash)}catch(e){}}(document.documentElement)</script>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skipMain">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Abdelrahman Ahmed</a>
+    <nav aria-label="Project">
+      <a href="index.html#work" data-i18n="navWork">Selected work</a>
+      <a href="https://runsight.tech/" data-i18n="liveDemo">Live demo</a>
+      <a href="https://github.com/abdelrahman-ah1/run-sight" data-i18n="source">Source</a>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="theme" type="button">Theme</button>
+      <button class="chip" id="language" type="button" lang="ar" aria-label="Switch to Egyptian Arabic">العربية</button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="cs">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">Project case study · Solo · November – December 2026</p>
+    <h1 data-i18n="title">RunSight code visualizer</h1>
+    <p class="lead" data-i18n="lead">A web app that records a Python or C++ program once, then replays it forwards and backwards with every variable, object and pointer drawn where it lives.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://runsight.tech/" data-i18n="liveDemo">Live demo</a>
+      <a class="btn" href="https://github.com/abdelrahman-ah1/run-sight" data-i18n="source">Source</a>
+      <a class="btn" href="Abdelrahman_CV.pdf" download data-i18n="download">Download CV</a>
+      <a class="btn" href="mailto:abdelrahmanah06@gmail.com" data-i18n="email">Email me</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="galleryTitle">Product screens</h2>
+      <p class="intro" data-i18n="galleryIntro">Captured from the live site at runsight.tech, using its built-in linked-list and quicksort examples.</p>
+      <div class="gallery">
+        <figure><img src="assets/runsight-home.webp" width="1540" height="1005" decoding="async" alt="RunSight home page with nine example programs" data-i18n-attr="alt:altHome"><figcaption data-i18n="galleryHome">Start from an example, or write your own</figcaption></figure>
+        <figure><img src="assets/runsight-step.webp" width="1440" height="836" loading="lazy" decoding="async" alt="RunSight mid-run: call frame, two list nodes and the source line that just ran" data-i18n-attr="alt:altStep"><figcaption data-i18n="galleryStep">Step 15 of 30: a call frame and the heap objects it created</figcaption></figure>
+        <figure><img src="assets/runsight-structure.webp" width="1440" height="755" loading="lazy" decoding="async" alt="RunSight structure view of a four-node circular linked list" data-i18n-attr="alt:altStructure"><figcaption data-i18n="galleryStructure">Structure view at the last step: four nodes, the last one pointing back to the first</figcaption></figure>
+        <figure><img src="assets/runsight-cost.webp" width="902" height="339" loading="lazy" decoding="async" alt="RunSight cost panel with calls and lines run per function" data-i18n-attr="alt:altCost"><figcaption data-i18n="galleryCost">Cost panel for a quicksort run: calls and lines run per function</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="scopeTitle">What I built</h2>
+      <p class="intro" data-i18n="scopeIntro">Two ways to capture a run, one file format between them, and a replay that never runs the program again.</p>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="card1Title">Capture for two languages</h3><p data-i18n="card1Text">Python is traced directly. C++ runs inside gdb, stepped one source line at a time. Both write the same snapshot shape: frames, locals and a heap, so the browser does not care which language it is showing.</p></article>
+        <article class="card"><h3 data-i18n="card2Title">Replay in the browser</h3><p data-i18n="card2Text">The program runs once and the recording is a file. A step is an index into it, so stepping back never re-runs anything. Jumping to a random step on a 2,000-event recording took 0.08 µs on average in Node.</p></article>
+        <article class="card"><h3 data-i18n="card3Title">A recording format that stays small</h3><p data-i18n="card3Text">Each distinct heap object is stored once and steps point to it. A 367-step run went from 6.68 MB to 0.39 MB, and a 2,000-step linked list from 4.82 MB to 1.20 MB. The writer decodes its own output and falls back to the plain format if the check fails.</p></article>
+        <article class="card"><h3 data-i18n="card4Title">Cost of a run</h3><p data-i18n="card4Text">A cost panel counts calls, distinct arguments, deepest recursion and lines run per function, and lists the lines that ran most, so a quicksort shows where its work goes.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i18n="howTitle">How I worked</h2>
+      <div class="grid">
+        <article class="card"><h3 data-i18n="roleTitle">Solo build</h3><p data-i18n="roleText">I was the only developer. I wrote the plan, the trace-format contract between capture and replay, the React and TypeScript front end, the Python and C++ capture, and the deployment at runsight.tech. It has Python, front-end unit and browser tests.</p></article>
+        <article class="card"><h3 data-i18n="hardTitle">The hard part: finding where the time goes</h3><p data-i18n="hardText">In the C++ tracer, a path-resolving call made once per symbol was 65% of tracing time on a 278-event run, about 54,000 calls. Caching it by file name fixed it. On the front end, drawing a step cost more than reaching it, so I cached arrow routing by the links it depends on and re-rendered two source lines per step instead of the whole file.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap details">
+      <h2 data-i18n="engineeringTitle">Engineering focus</h2>
+      <div>
+        <ul>
+          <li data-i18n="detail1">C++ values come from gdb: identity is an address, and a block is marked freed only when a hooked allocator call sees it freed. That is how a use-after-free can be drawn.</li>
+          <li data-i18n="detail2">The same C++ program also runs natively under AddressSanitizer, UndefinedBehaviorSanitizer and LeakSanitizer, to catch what stepping cannot see.</li>
+          <li data-i18n="detail3">On a 2,500-line program with the CPU slowed six times, the 95th-percentile seek time fell from 154 ms to 66.5 ms after the source panel stopped re-rendering every line.</li>
+          <li data-i18n="detail4">Known limits: the reader stops at 10,000 events or 20 MiB, and STL containers other than string and vector show as a labelled box with nothing inside.</li>
+        </ul>
+        <p class="intro" data-i18n="postsIntro">The measurements and the reasoning are written up in three posts:</p>
+        <ul>
+          <li><a href="https://dev.to/abdelrahman_ah1/deduplicating-execution-traces-in-typescript-67-mb-down-to-04-mb-4hca" data-i18n="post1">Deduplicating execution traces in TypeScript: 6.7 MB down to 0.4 MB</a></li>
+          <li><a href="https://dev.to/abdelrahman_ah1/stepping-backwards-through-a-program-should-be-free-5571" data-i18n="post2">Stepping backwards through a program should be free</a></li>
+          <li><a href="https://dev.to/abdelrahman_ah1/reading-gdb-like-a-map-5da9" data-i18n="post3">Reading gdb like a map</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2 data-i18n="contactTitle">Want to discuss RunSight?</h2>
+      <p class="intro" data-i18n="contactText">I can walk through the trace format, the gdb capture, or how replay stays fast.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:abdelrahmanah06@gmail.com" data-i18n="contactButton">Start a conversation</a>
+        <a class="btn" href="https://runsight.tech/" data-i18n="liveDemo">Live demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-i18n="footer">© 2026 Abdelrahman Ahmed Abdelazeez · </span><a href="index.html" data-i18n="backHome">Back to portfolio</a></div></footer>
+
+<script>
+window.SITE_I18N={ar:{skipMain:'تخطَّ إلى المحتوى',
+  metaDesc:'دراسة حالة: RunSight، تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة ويعيد تشغيله للأمام وللخلف. التقاط بـ gdb، وإعادة تشغيل في المتصفح، وصيغة تسجيل مضغوطة.',
+  ogAlt:'RunSight وهو بيعدّي على برنامج قائمة مرتبطة',
+  docTitle:'دراسة حالة: RunSight لتصوّر تنفيذ الكود | عبدالرحمن أحمد',
+  navWork:'أهم الشغل',
+  liveDemo:'العرض المباشر',
+  source:'الكود',
+  eyebrow:'دراسة حالة لمشروع · شغل فردي · نوفمبر – ديسمبر ٢٠٢٦',
+  title:'RunSight لتصوّر تنفيذ الكود',
+  lead:'تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة، وبعدين يعيد تشغيله للأمام وللخلف، وكل متغير وكائن ومؤشر مرسوم في مكانه.',
+  download:'نزّل السيرة الذاتية',
+  email:'راسلني',
+  backHome:'ارجع للموقع الشخصي',
+  galleryTitle:'شاشات المنتج',
+  galleryIntro:'الصور مأخوذة من الموقع الشغال runsight.tech، من مثالَي القائمة المرتبطة والـ quicksort الجاهزين فيه.',
+  galleryHome:'ابدأ من مثال، أو اكتب برنامجك',
+  galleryStep:'الخطوة ١٥ من ٣٠: إطار استدعاء والكائنات اللي عملها',
+  galleryStructure:'عرض الهيكل في آخر خطوة: أربع عقد، وآخر واحدة بترجع لأول واحدة',
+  galleryCost:'لوحة التكلفة لتشغيل quicksort: عدد الاستدعاءات والأسطر المنفّذة لكل دالة',
+  altHome:'الصفحة الرئيسية لـ RunSight فيها تسعة برامج أمثلة',
+  altStep:'RunSight في منتصف التشغيل: إطار استدعاء وعقدتين من القائمة وسطر الكود اللي اتنفّذ',
+  altStructure:'عرض الهيكل في RunSight لقائمة مرتبطة دائرية من أربع عقد',
+  altCost:'لوحة التكلفة في RunSight بعدد الاستدعاءات والأسطر المنفّذة لكل دالة',
+  scopeTitle:'إيه اللي بنيته',
+  scopeIntro:'طريقتين لالتقاط التشغيل، وصيغة ملف واحدة بينهم، وإعادة تشغيل مبتشغّلش البرنامج تاني.',
+  card1Title:'التقاط للغتين',
+  card1Text:'كود Python بيتتبّع مباشرة. وC++ بيشتغل جوه gdb سطر سطر. الاتنين بيكتبوا نفس شكل اللقطة: إطارات ومتغيرات وheap، فالمتصفح مش فارق معاه اللغة.',
+  card2Title:'إعادة التشغيل في المتصفح',
+  card2Text:'البرنامج بيشتغل مرة واحدة والتسجيل ملف. الخطوة مجرد index جواه، فالرجوع لورا مبيشغّلش حاجة تاني. القفز لخطوة عشوائية في تسجيل من ٢٠٠٠ حدث أخد ٠٫٠٨ ميكروثانية في المتوسط على Node.',
+  card3Title:'صيغة تسجيل فضلت صغيرة',
+  card3Text:'كل كائن مختلف في الـ heap بيتخزن مرة واحدة والخطوات بتشاور عليه. تشغيل من ٣٦٧ خطوة نزل من ٦٫٦٨ ميجا لـ ٠٫٣٩ ميجا، وقائمة مرتبطة من ٢٠٠٠ خطوة من ٤٫٨٢ لـ ١٫٢٠ ميجا. والكاتب بيفك الملف اللي كتبه ويقارنه، ولو فشل بيرجع للصيغة العادية.',
+  card4Title:'تكلفة التشغيل',
+  card4Text:'لوحة التكلفة بتعدّ الاستدعاءات والمدخلات المختلفة وأعمق تداخل والأسطر المنفّذة لكل دالة، وبتعرض الأسطر اللي اتنفّذت أكتر، فتشوف الشغل في الـ quicksort رايح فين.',
+  howTitle:'اشتغلت إزاي',
+  roleTitle:'مشروع فردي',
+  roleText:'كنت المطور الوحيد. كتبت الخطة، وعقد صيغة التتبع بين الالتقاط وإعادة التشغيل، والواجهة الأمامية بـ React وTypeScript، والالتقاط بـ Python وC++، والنشر على runsight.tech. وفيه اختبارات Python واختبارات وحدات للواجهة واختبارات متصفح.',
+  hardTitle:'الجزء الصعب: إني أعرف الوقت رايح فين',
+  hardText:'في متتبّع C++، نداء بيحلّ المسارات كان بيتعمل مع كل رمز، وكان ٦٥٪ من وقت التتبع في تشغيل من ٢٧٨ حدث، حوالي ٥٤ ألف نداء. حطيت له cache بإسم الملف وانحلّت. وفي الواجهة، رسم الخطوة كان أغلى من الوصول لها، فعملت cache لتوجيه الأسهم حسب الروابط اللي بيعتمد عليها، وبقيت أعيد رسم سطرين من الكود في كل خطوة بدل الملف كله.',
+  engineeringTitle:'التركيز الهندسي',
+  detail1:'قيم C++ بتيجي من gdb: الهوية هي العنوان، والكتلة بتتعلّم إنها اتحررت بس لما نداء allocator متراقَب يشوفها اتحررت. وده اللي بيخلّي رسم use-after-free ممكن.',
+  detail2:'نفس برنامج C++ بيشتغل كمان native تحت AddressSanitizer وUndefinedBehaviorSanitizer وLeakSanitizer، عشان يلقط اللي الخطو خطوة خطوة مش هيشوفه.',
+  detail3:'في برنامج من ٢٥٠٠ سطر والـ CPU متبطّأ ست مرات، زمن الـ seek عند الـ p95 نزل من ١٥٤ لـ ٦٦٫٥ ملي ثانية بعد ما لوحة الكود بطلت تعيد رسم كل سطر.',
+  detail4:'حدود معروفة: القارئ بيقف عند ١٠٬٠٠٠ حدث أو ٢٠ ميبيبايت، وحاويات STL غير string وvector بتظهر كصندوق عليه اسم النوع وفاضي من جوه.',
+  postsIntro:'القياسات والتفكير ورا القرارات مكتوبين في ثلاث مقالات:',
+  post1:'إزالة التكرار من تسجيلات التنفيذ بـ TypeScript: من ٦٫٧ ميجا لـ ٠٫٤ ميجا',
+  post2:'الرجوع لورا في برنامج المفروض يبقى ببلاش',
+  post3:'قراءة gdb زي الخريطة',
+  contactTitle:'حابب نتكلم عن RunSight؟',
+  contactText:'أقدر أشرح صيغة التتبع، أو الالتقاط بـ gdb، أو إزاي إعادة التشغيل بتفضل سريعة.',
+  contactButton:'ابدأ محادثة',
+  footer:'© ٢٠٢٦ عبدالرحمن أحمد عبدالعزيز · '
+}};
+</script>
+<script src="site.js"></script>
+</body>
+</html>

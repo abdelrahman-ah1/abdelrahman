@@ -240,6 +240,12 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
       <div class="show">
         <div class="list">
           <article class="item on">
+            <h3 data-i18n="p6Title">RunSight code visualizer</h3>
+            <p data-i18n="p6Text">A web app that records a Python or C++ program once, then steps through it forwards and backwards with every variable, object and pointer drawn. Python is traced directly and C++ runs under gdb. Replay happens in the browser, so stepping back never re-runs the program.</p>
+            <span class="meta"><span data-i18n="p6Meta">React, TypeScript, Python, C++ · Dec 2026</span> · <a href="runsight.html" data-i18n="caseStudy">Case study</a> · <a href="https://runsight.tech/" data-i18n="liveDemo">Live demo</a> · <a href="https://github.com/abdelrahman-ah1/run-sight" data-i18n="source">Source</a></span>
+            <figure class="pic"><img src="assets/runsight-structure.webp" width="1440" height="755" decoding="async" loading="lazy" alt="RunSight structure view of a four-node circular linked list" data-i18n-attr="alt:p6Alt"></figure>
+          </article>
+          <article class="item">
             <h3 data-i18n="p1Title">Zahra Medical platform</h3>
             <p data-i18n="p1Text">A solo freelance build for a medical-equipment maintenance company. I wrote the public website, a PHP booking system with JavaScript validation, and a spec for 65 requirements across 7 roles. The live product adds quote requests, spare-parts inventory and a downtime-cost calculator.</p>
             <span class="meta"><span data-i18n="p1Meta">PHP, MySQL, JavaScript · Sep 2025 - Apr 2026</span> · <a href="zahra-medical.html" data-i18n="caseStudy">Case study</a> · <a href="https://abdelrahman-ah1.github.io/ZahraMedical/" data-i18n="liveDemo">Live demo</a> · <a href="https://github.com/abdelrahman-ah1/ZahraMedical" data-i18n="source">Source</a></span>
@@ -273,7 +279,8 @@ footer{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
         <div class="frame" aria-hidden="true">
           <div class="bar"><i></i><i></i><i></i></div>
           <div class="stage">
-            <img class="on" src="assets/zahra-downtime-calculator.webp" width="1917" height="861" decoding="async" alt="">
+            <img class="on" src="assets/runsight-structure.webp" width="1440" height="755" decoding="async" alt="">
+            <img src="assets/zahra-downtime-calculator.webp" width="1917" height="861" decoding="async" alt="">
             <img src="assets/dinylo-pos.webp" width="1917" height="871" decoding="async" loading="lazy" alt="">
             <img class="fit" src="assets/greenwich-motor-dashboard.webp" width="1200" height="1600" decoding="async" loading="lazy" alt="">
             <img src="assets/huffman.webp" width="1245" height="906" decoding="async" loading="lazy" alt="">
@@ -377,6 +384,10 @@ window.SITE_I18N={
     workTitle:'أهم الشغل',
     workIntro:'كل مشروع بدأ من مشكلة حقيقية: حجوزات عيادة، مطبخ مبيستناش، وموتور ممكن يعطل من غير إنذار.',
     caseStudy:'دراسة الحالة',liveDemo:'العرض المباشر',source:'الكود',
+    p6Title:'RunSight لتصوّر تنفيذ الكود',
+    p6Text:'تطبيق ويب بيسجّل برنامج Python أو C++ مرة واحدة، وبعدين بيعدّي عليه للأمام وللخلف وكل متغير وكائن ومؤشر مرسوم. كود Python بيتتبّع مباشرة وC++ بيشتغل تحت gdb. وإعادة التشغيل بتحصل في المتصفح، فالرجوع لورا مبيشغّلش البرنامج تاني.',
+    p6Meta:'React وTypeScript وPython وC++ · ديسمبر ٢٠٢٦',
+    p6Alt:'عرض الهيكل في RunSight لقائمة مرتبطة دائرية من أربع عقد',
     p1Title:'منصة زهرة الطبية',
     p1Text:'مشروع فريلانس عملته لوحدي لشركة صيانة معدات طبية. عملت الموقع العام، ونظام حجز بـ PHP مع التحقق بـ JavaScript، وكتبت مواصفات فيها ٦٥ متطلب و٧ أدوار مستخدمين. المنتج الحالي بيضيف طلبات عروض الأسعار، ومخزون قطع الغيار، وحاسبة تكلفة التوقف.',
     p1Meta:'PHP، MySQL، JavaScript · سبتمبر ٢٠٢٥ - أبريل ٢٠٢٦',
