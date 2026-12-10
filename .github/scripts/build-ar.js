@@ -13,7 +13,7 @@ const vm = require('vm');
 
 const root = path.resolve(__dirname, '..', '..');
 const site = 'https://abdelrahman1.me/';
-const pages = { 'index.html': '', 'zahra-medical.html': 'zahra-medical.html', 'dinylo.html': 'dinylo.html' };
+const pages = { 'index.html': '', 'zahra-medical.html': 'zahra-medical.html', 'dinylo.html': 'dinylo.html', 'runsight.html': 'runsight.html' };
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escAttr = s => esc(s).replace(/"/g, '&quot;');

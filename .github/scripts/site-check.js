@@ -13,7 +13,7 @@ const path = require('path');
 const base = process.env.BASE_URL || 'http://localhost:8000/';
 const site = 'https://abdelrahman1.me/';
 const root = path.resolve(__dirname, '..', '..');
-const english = ['', 'zahra-medical.html', 'dinylo.html'];
+const english = ['', 'zahra-medical.html', 'dinylo.html', 'runsight.html'];
 const pages = [...english, ...english.map(p => 'ar/' + p), '404.html'];
 const sizes = [['desktop', { viewport: { width: 1440, height: 900 } }], ['phone', devices['iPhone 13']]];
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
